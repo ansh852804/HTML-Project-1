@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    form {
+      width: 300px;
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    input.error {
+      border-color: red;
+      background-color: #ffe6e6;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #28a745;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    #errorMsg {
+      color: red;
+      font-weight: bold;
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <form id="registrationForm">
+    <h2 style="text-align:center;">Register</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button type="button" id="registerBtn">Register</button>
+    <p id="errorMsg"></p>
+  </form>
+
+  <script>
+    document.getElementById("registerBtn").addEventListener("click", function () {
+      let form = document.getElementById("registrationForm");
+      let inputs = form.querySelectorAll("input");
+      let errorMsg = document.getElementById("errorMsg");
+      let allFilled = true;
+
+      // Reset styles first
+      inputs.forEach(input => {
+        input.classList.remove("error");
+      });
+
+      // Check for empty fields
+      inputs.forEach(input => {
+        if (input.value.trim() === "") {
+          allFilled = false;
+          input.classList.add("error"); // highlight empty fields
+        }
+      });
+
+      if (!allFilled) {
+        errorMsg.textContent = "Please fill the fields";
+      } else {
+        errorMsg.textContent = "";
+        alert("Form submitted successfully!");
+        // you can replace with form.submit() if real submission needed
+      }
+    });
+  </script>
+
+</body>
+</html>
